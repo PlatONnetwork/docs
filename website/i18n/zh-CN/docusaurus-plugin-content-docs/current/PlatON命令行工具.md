@@ -16,7 +16,7 @@ USAGE:
    platon [options] command [command options] [arguments...]
    
 VERSION:
-   1.5.2-unstable
+   1.6.0-unstable
    
 COMMANDS:
    account                Manage accounts
