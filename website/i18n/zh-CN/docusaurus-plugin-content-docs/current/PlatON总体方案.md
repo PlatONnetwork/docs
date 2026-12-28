@@ -65,7 +65,12 @@ PlatON除了提供底层链外，同时提供钱包、区块浏览器和节点�
 
 ### 底层逻辑结构
 
-<img src="/docs/img/zh-CN/PlatON总体方案.assets/逻辑结构.png" alt="逻辑结构"/>
+| 层级 | 主要组件 | 职责 |
+| --- | --- | --- |
+| 应用接口 | Web3 SDK、JSON-RPC | 提交交易，查询链上数据 |
+| 链上执行 | EVM、系统合约 | 执行合约，更新账户和合约状态 |
+| 共识与存储 | PPoS、CBFT、状态树、SnapshotDB | 确认区块，维护链上状态 |
+| 链下计算 | 隐私计算、可验证计算 | 处理复杂计算，向链上提交结果或证明 |
 
 PlatON中，Layer1共识网络在以太坊的技术框架上进行修改，核心组件重新编写，并扩展了一些新组件：
 
@@ -73,7 +78,7 @@ PlatON中，Layer1共识网络在以太坊的技术框架上进行修改，核�
 - P2P网络：PlatON不用主流区块链项目常用的libp2p和devp2p库，实现RFC标准RFC6940的RELOAD（REsource LOcation And Discovery）定义的P2P协议，以及RFC7374的ReDiR（Recursive Distributed Rendezvous）定义的服务发现机制。
 - 账户模型和数据存储：沿用以太坊的账户模型，状态数据保存在帕特里夏树。PPoS相关的数据由于数据量较大，存放在帕特里夏树性能较差，不保存在帕特里夏树，而是单独保存在另外一个不存储历史状态的SNAPDB中。
 - 共识机制：使用BFT风格的PoS共识机制。PPoS为带VRF的DPoS机制，VRF引入的随机性，可内生地抑制矿池规模扩张，这对PlatON的去中心化和安全非常重要。另外PlatON的BFT是一种基于部分同步假设情形下的并行拜占庭协议CBFT(Concurrent Byzantine Fault Tolerance)，CBFT参考了PBFT, Tendermint，Hotstaff等共识协议，通过pipeline的方式并行完成批量区块的生成和确认，从而提高共识效率。
-- 智能合约：同时支持EVM和WASM引擎，根据具体交易自动选择对应的虚机执行合约，支持Solidity,C++，Java，Python等主流编程语言。基于LLVM实现WASM编译器，并基于Truffer修改相应的命令行IDE，以及图形化IDE，同时支持隐私合约和可验证合约。
+- 智能合约：PlatON 使用 EVM 执行智能合约。开发者可以使用 Solidity 编写合约，通过 SDK 或 JSON-RPC 部署和调用合约。
 - DAPP SDK：在以太坊的WEB3（支持Javascript，Java，Python，Swift语言）和JSON RPC的基础上根据PlatON的功能进行修改。另外需要增加更高效的GRPC接口。
 
 Layer2将复杂计算扩展到链下，并通过链下安全多方计算实现隐私计算协议。
@@ -317,35 +322,11 @@ VRF将从全部备选节点中，选出一定数量的验证节点，验证节�
 
 ### 智能合约
 
-从技术角度看，PlatON计算网络本质上是一个去中心化的FaaS(Functions as a Service)平台，相应地，智能合约可以认为就是FaaS上的function。PlatON中的智能合约分为四类。
-
-<img src="/docs/img/zh-CN/PlatON总体方案.assets/智能合约.jpg" alt="智能合约"/>
-
 #### Solidity合约（Solidity Contract）
 
-**Solidity合约**支持使用solidity语言开发，编译成solc bin执行。触发Solidity合约的交易由共识节点打包，全网节点重复执行验证。Solidity合约的状态保存在公共账本中。
+开发者使用 Solidity 编写合约，编译器生成 EVM 字节码和应用二进制接口（ABI）。部署交易在 EVM 中执行初始化代码，并将返回的运行时代码保存在合约地址。应用根据 ABI 编码调用参数，节点执行交易并验证状态变化。
 
-#### WASM合约（WASM Contract）
-
-**Wasm合约**支持高级语言开发，编译成wasm执行。触发Wasm合约的交易由共识节点打包，全网节点重复执行验证。Wasm合约的状态保存在公共账本中。
-
-##### WASM虚拟机
-
-PlatON 采用[wagon](https://github.com/go-interpreter/wagon)作为PlatON虚拟机。作为PlatON的虚拟机，需要进行改造。实现链上的外部函数以及GAS的计算方式。
-
-##### 工具链
-
-PlatON 首先支持C++作为智能合约的编写语言，后续逐步提供Rust、Go等主流高级开发语言，针对C++提供以下工具链：
-
-- platon-cpp : C++的编译器，负责生成WASM目标码和ABI文件。
-
-##### WASM合约执行流程
-
-<img src="/docs/img/zh-CN/PlatON总体方案.assets/wasm_compile_pub_tx.jpg" alt="wasm_compile_pub_tx"/>
-
-##### WASM合约GAS计费
-
-WASM合约的执行按照调用的WASM指令进行GAS计费，不同WASM指令GAS不同，具体WASM指令的GAS值后续补充。
+开发示例见 [Solidity 入门手册](./solidity合约入门手册.md)。链下计算与链上合约的分工如下。
 
 #### 隐私合约（Privacy Contract）
 
@@ -361,40 +342,8 @@ WASM合约的执行按照调用的WASM指令进行GAS计费，不同WASM指令GA
 
 #### 可验证合约（VC Contract）
 
-可验证合约的开发和发布跟Wasm合约没有区别，最终也是编译成wasm执行。可验证合约的状态转换在链下由计算节点异步执行，计算完成后新的状态和状态转换证明提交到链上，全网节点可快速验证正确性并将新的状态更新到公共账本中。可验证合约可支持复杂、繁重的计算逻辑而不影响整条链的性能。
-
-##### 可验证合约方案
-
-PlatON的可验证方案暂时基于zk-SNARK算法，后续逐步替换为更优化算法。
-
-<img src="/docs/img/zh-CN/PlatON总体方案.assets/可验证合约.png" alt="可验证合约"/>
-
-- vc-contract template：用户根据提供的模板编写 vc 合约，可以输入任意计算模型，主要实现三个接口：
-
-  - compute()：计算请求
-
-  - real_compute() ：生成计算结果和证明
-
-  - set_result()：验证计算结果和证明
-
-- vclang：将用户编写的 vc 合约编译，生成 wasm vm 支持的执行文件，合约开发者无需关心具体的 libsnark api 使用方法，只需编写好自己的计算模型代码即可
-
-- vcc-reslover：在wasm虚拟机中内置支持访问 libcsnark的接口层，以 c-go 的方式调用 libcsnark 接口
-
-- libcsnark：封装 libsnark api，将 c++ 实现的 libsnark 可以由 c 接口访问
-
-- vc_pool：负责 vc 的交易处理，分发 vc 计算任务，并将计算结果和证明上链
-
-##### 可验证合约执行流程
-
-<img src="/docs/img/zh-CN/PlatON总体方案.assets/可验证合约流程.jpg" alt="可验证合约流程"/>
-
-- 合约编译之后，已经生成了 pk，vk，部署至 PlatON 网络之后，pk，vk 存储至链上，无法被篡改，可方便节点访问
-- 当 vc compute 交易执行时，会创建一个 vc task，taskid 由 tx 的 nonce 组成，并以 taskid 为 key，存储输入参数 x
-- compute交易写入区块之后，会触发 vc_pool解析交易event,从而决定是否将task加入vc_pool的队列中
-- 区块确认之后，就可以开始执行 real_compute，由于是链下计算，不会产生交易费用。real_compute 的过程是首先根据执行此前编译生成的 gadget 序列运算产生 s(witness)，一旦计算出 s ，就可以根据pk，计算出证明proof
-- set_result(proof, result) 是将计算结果和证明上链，该过程主要是 verify(vk, proof, input) ，一旦验证通过，则交易发起者可获取计算酬劳。zk-SNARK的 verify 的时间相对产生 proof 的阶段比较短，但也是和输入参数长度相关，所以需要注意限制输入参数长度，防止该笔交易的gas费用过高，增加验证者成本
+计算节点在链下执行任务，生成计算结果和证明。链上合约验证证明后再使用结果。这样可以减少各节点重复执行复杂计算的开销。相关原理见[可验证计算](./可验证计算.md)。
 
 ##### 激励模型
 
-有计算外包需要的用户，需要先抵押合适费用至合约账户，各计算节点可自行竞争计算任务（后续将抢单模式修改为随机派单模式），一旦计算成功，生成结果和证明，就发起set_result交易请求，需要计算节点先支付该笔交易的矿工费，节点收到请求，执行set_result，一旦验证通过交易中携带的 proof 和 result 参数，则认为交易请求者成功计算出结果，会将合约账户抵押的费用转账至请求者账户中，失败则不会给以激励。
+应用可以在合约验证证明后向计算节点支付报酬。报酬金额和支付条件由应用自行设定。

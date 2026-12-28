@@ -24,7 +24,6 @@ PlatON由LatticeX基金会发起和推动，基于区块链的基本属性，以
 - [经济模型](/docs/zh-CN/Economic_Model)-在这里可以学习到PlatON经济模型设计原则和具体的经济模型方案
 - [治理机制](/docs/zh-CN/PlatON_Governance_Solution)-在这里可以了解到如何在PlatON上发起一个提案，以及提案的投票机制
 - [共识机制](/docs/zh-CN/PlatON_Solution)-详细的PlatON共识机制介绍
-- [WASM虚拟机](/docs/zh-CN/Wasm_Operation_Principle)-详细解析了为什么PlatON引入WASM虚拟机，WASM运行机理、优势与使用
 
 ## 加入我们
 
@@ -42,10 +41,10 @@ PlatON由LatticeX基金会发起和推动，基于区块链的基本属性，以
 - [开发指南](/docs/zh-CN/PlatON_Overview_DevGuide)-介绍如何使用已有的工具和资源开发Dapp
   - [开发网络](/docs/zh-CN/Become_PlatON_Dev_Verification)-介绍了如何使用开发网
   - [私有网络](/docs/zh-CN/Build_Private_Chain)-在本地搭建你的私有网络来调试本地应用
-  - [Solidity合约](/docs/zh-CN/Solidity_Dev_Manual)-关于Solidity合约编写、编译、发布教程，以及一些合约开发建议
-  - [Wasm合约](/docs/zh-CN/Wasm_Operation_Principle)-关于Wasm合约的编写、编译、发布教程，以及一些合约开发建议
+  - [Solidity合约](./solidity合约入门手册.md)-关于Solidity合约编写、编译、发布教程，以及一些合约开发建议
   - [API参考](/docs/zh-CN/Python_SDK)-可以和PlatON网络交互的各类API、以及Web钱包API
-  - [PRC Token](/docs/zh-CN/PRC_Token)-PRC Token标准，目前支持PRC20和PRC721
+  - PRC Token 标准（[PRC-20](./prc-20.md)、[PRC-721](./prc-721.md)）
+- [版本变更记录](./Version_History.md) - 查看主网升级对应用和合约的影响。
 - [Grant计划](https://forum.latticex.foundation/t/topic/1092)-当你有一个好的想法，请让我们知道，并帮助你实现它
   - [Grant原则](https://forum.latticex.foundation/t/topic/4128)
   - [技术类Grant申请模板](https://forum.latticex.foundation/t/topic/4126)

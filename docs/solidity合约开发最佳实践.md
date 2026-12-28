@@ -57,7 +57,7 @@ In general, invalid opcodes have the following conditions:
 
 When operating a contract in the PlatON network. First, you must confirm the smart contract version supported by the current network, and then select the compiler of the corresponding version pair.
 
-The normal operation is to use the latest `Truffle`/`PlatON-CDT` officially provided by PlatON to compile/deploy/execute the contract. At the same time, before switching to the main network, it must be validated on the test network.
+Compile your Solidity contract with `solc` and test deployment and calls on the development network before deploying to mainnet.
 
 
 ### Coding Standards

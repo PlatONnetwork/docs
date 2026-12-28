@@ -38,9 +38,7 @@ MetaMask makes operations such as transfer, signing, and contract interaction mo
 
 2. Mnemonics of ATON and those of MetaMask are incompatible with each other as they are generated through different paths. Private keys are compatible. 
 
-3. MetaMask cannot be called by WASM contracts, but EVM contracts only. 
-
-4. **Starting from PlatON version 1.3.0 (effective time 2022.11.9，For details see：https://forum.latticex.foundation/t/topic/6548 ), PlatON MainNet has been completely switched to ChainID: 210425, the original ChainID: 100 is no longer supported!** 
+3. **Starting from PlatON version 1.3.0 (effective time 2022.11.9，For details see：https://forum.latticex.foundation/t/topic/6548 ), PlatON MainNet has been completely switched to ChainID: 210425, the original ChainID: 100 is no longer supported!**
 
 
 

@@ -65,7 +65,12 @@ In addition to providing the underlying chain, PlatON also provides open source 
 
 ### Logical Structure
 
-<img src="/docs/img/en/PlatON_overall_solution.assets/logical_architecture.png" alt="logical_architecture"/>
+| Layer | Components | Responsibilities |
+| --- | --- | --- |
+| Application interfaces | Web3 SDKs, JSON-RPC | Submit transactions and query chain data |
+| On-chain execution | EVM, system contracts | Execute contracts and update account and contract state |
+| Consensus and storage | PPoS, CBFT, state trie, SnapshotDB | Finalize blocks and maintain chain state |
+| Off-chain computation | Privacy-preserving and verifiable computation | Perform complex computations and submit results or proofs on-chain |
 
 PlatON's Layer1 consensus network layer is based on the Ethereum skeleton. The core components have been completely rewritten, and some new components have been extended:
 
@@ -73,7 +78,7 @@ PlatON's Layer1 consensus network layer is based on the Ethereum skeleton. The c
 - P2P network: Instead of using the popular libp2p and devp2p libraries, PlatON implements RELOAD (REsource LOcation And Discovery) protocol defined by RFC6940  and ReDiR(Recursive Distributed Rendezvous) service discovery mechanism defined by RFC7374.
 - Account model and data storage: Following Ethereum's account model, state data is stored in the Patricia tree. Due to the large amount of data, PPoS-related data is stored in the Patricia tree with poor performance. It is not stored in the Patricia tree, but is stored separately in another SNAPDB that does not store historical status.
 - Consensus mechanism: use BFT-style PoS consensus mechanism. PPoS is a DPoS mechanism with VRF. The randomness introduced by VRF can endogenously curb the expansion of staking pools and ensure the decentralization and security. PlatON's CBFT consensus mechanism is a three-phase pipelining consensus protocol that and produce and verifies batch blocks in parallel, thereby improves the consensus efficiency. 
-- Smart contract: Support EVM and WASM virtual machine at the same time,  and support mainstream programming languages such as Solidity, C ++, Java, Python. A modified version of Truffle is provided to support the development of Solidity and C ++ contracts.
+- Smart contracts run on the EVM. Developers can write contracts in Solidity and deploy and call them through an SDK or JSON-RPC.
 - DAPP SDK: Based on Ethereum's WEB3 (supports Javascript, Java, Python, Swift languages) and JSON RPC, it is modified according to the function of PlatON. In addition, a more efficient GRPC-based interface has been added.
 
 Layer2 extends complex computing to off-chain and implements Privacy-Preserving Computing protocols through off-chain Secure Multi-Party Computation.
@@ -332,35 +337,11 @@ It can be proved that the more votes an alternative validator receives, the more
 
 ### Smart contract
 
-From a technical perspective, PlatON is essentially a decentralized FaaS (Functions as a Service) platform. Accordingly, smart contracts can be considered as functions on FaaS. Smart contracts in PlatON fall into three categories.
-
-<img src="/docs/img/en/PlatON_overall_solution.assets/smart_contract.png" alt="smart_contract"/>
-
 #### Solidity Contract
 
-**Solidity contract** Supports development using solidity language, compiled into evm bytecode for execution. The transactions that trigger the solidity contract are packaged by validators, and nodes across the network repeatedly perform verification. The status of solidity contracts is kept in the statedb.
+The Solidity compiler produces EVM bytecode and an application binary interface (ABI). A deployment transaction runs the initialization code in the EVM and stores the resulting runtime code at the contract address. Applications use the ABI to encode calls. Nodes execute transactions and verify the resulting state changes.
 
-#### WASM Contract
-
-**Wasm contract** Supports high-level language development, compiled into WASM bytecode for execution. The transactions that trigger the Wasm contract are packaged by validators, and nodes across the network repeatedly perform verification. The status of the Wasm contract is kept in the statedb.
-
-##### WASM Virtual Machine
-
-PlatON uses [wagon](https://github.com/go-interpreter/wagon) as the PlatON virtual machine. As a PlatON virtual machine, it needs to be transformed. To implement external functions on the chain and how GAS is calculated.
-
-##### Toolchain
-
-PlatON first supports C ++ as a smart contract writing language, and gradually provides mainstream high-level development languages ​​such as Rust and Go. The following tool chains are provided for C ++:
-
-- platon-cpp: C ++ compiler, responsible for generating WASM object code and ABI files.
-
-##### WASM contract execution process
-
-<img src="/docs/img/en/PlatON_overall_solution.assets/wasm_compile_pub_tx.jpg" alt="wasm_compile_pub_tx"/>
-
-##### GAS Billing for WASM Contracts
-
-The execution of the WASM contract is performed in accordance with the called WASM instruction for GAS billing. Different WASM instructions have different GAS. The GAS value of the specific WASM instruction is supplemented later.
+See the [Solidity quick start](./solidity合约入门手册.md) for an example. The following sections describe how on-chain contracts can work with off-chain computation.
 
 #### Privacy Contract
 
@@ -374,39 +355,10 @@ The privacy contract also supports high-level language development, which is com
 
 <img src="/docs/img/en/PlatON_overall_solution.assets/privacy_contract_flow.png" alt="privacy_contract_flow"/>
 
-#### VC Contract
+#### Verifiable computation {#vc-contract}
 
-The development and release of a verifiable contract is no different from a Wasm contract, and it is eventually compiled into a WASM implementation. The state transition of the verifiable contract is performed asynchronously by the computing nodes off-chain. After the computation is completed, new states and state transition certificates are submitted to the chain. The nodes on the entire network can quickly verify the correctness and update the new state to the public ledger. Verifiable contracts can support complex and heavy computation logic without affecting the performance of the entire chain.
-
-##### Verifiable contract scheme
-
-PlatON's verifiable solution is temporarily based on the zk-SNARK algorithm, and it is gradually replaced with a more optimized algorithm in the future.
-
-<img src="/docs/img/en/PlatON_overall_solution.assets/verifiable_contract.png" alt="verifiable_contract"/>
-
-- vc-contract template: The user compiles a vc contract according to the provided template, and can enter any computation model. It mainly implements three interfaces:
-  - compute (): compute request
-  - real_compute (): Generate computation results and proofs
-  - set_result (): verify computation result and proof
-- vclang: compile the vc contract written by the user to generate an executable file supported by WASM vm. Contract developers do not need to care about the specific use of libsnark api, they only need to write their own computation model code.
-- vcc-reslover: built-in interface layer to support access to libcsnark in WASM virtual machine, calling libcsnark interface in c-go mode
-- libcsnark: encapsulates the libsnark api, libsnark implemented by c ++ can be accessed by the c interface
-- vc_pool: responsible for vc's transaction processing, distributing vc computation tasks, and uploading the computation results and proofs to the chain
-
-##### Verifiable contract execution process
-
-<img src="/docs/img/en/PlatON_overall_solution.assets/verifiable_contract_flow.png" alt="verifiable_contract_flow"/>
-
-- After the contract is compiled, pk and vk have been generated. After deployment to the PlatON network, pk and vk are stored on the chain and cannot be tampered with, which can facilitate node access
-
-- When the vc compute transaction is executed, a vc task is created, taskid is composed of the nonce of tx, and taskid is the key to store the input parameter x
-
-- After the compute transaction is written into the block, it will trigger the vc_pool to resolve the transaction event, so as to decide whether to add the task to the vc_pool queue
-
-- After the block is confirmed, real_compute can be executed. Because it is off-chain computation, no transaction fees will be incurred. The process of real_compute is to first generate s (witness) according to the gadget sequence operation that was previously compiled and generated. Once s is calculated, you can calculate the proof based on pk
-
-- set_result (proof, result) is to upload the computation result and proof to the chain. This process is mainly verify (vk, proof, input). Once the verification is passed, the transaction initiator can get the computation reward. The verification time of zk-SNARK is relatively short compared to the stage of generating proof, but it is also related to the length of the input parameter. Therefore, it is necessary to pay attention to limit the length of the input parameter to prevent the gas cost of the transaction from being too high and increase the cost of the verifier.
+A computing node runs a task off-chain and produces a result and a proof. An on-chain contract can verify the proof before using the result. This reduces the need for every node to repeat the computation. See [Verifiable computation](./可验证计算.md) for the underlying concepts.
 
 ##### Incentive model
 
-Users who need computing outsourcing need to mortgage the appropriate fees to the contract account first, and each computing node can compete for the computing task by itself (the order-changing model will be changed to the random ordering model later). Once the computation is successful, the result and proof are generated, and set_result is initiated. For a transaction request, the computing node needs to pay the miner fee for the transaction first. The node receives the request and executes set_result. Once the proof and result parameters carried in the transaction are verified, the transaction requester successfully calculates the result and the contract account will be mortgaged. Fees are transferred to the requester's account, failure will not be rewarded.
+An application can reward a computing node after the contract verifies its proof. The application defines the reward and payment conditions.

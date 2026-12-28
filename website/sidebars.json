@@ -10,8 +10,7 @@
 			"PlatON_Overall_Solution",
 			"Economic_Model",
 			"PlatON_Solution",
-			"PlatON_Governance_Solution",
-			"Wasm_Operation_Principle"
+			"PlatON_Governance_Solution"
 		],
 		"PlatON Node": [
 			"PlatON_Validation_Introduce",
@@ -59,16 +58,6 @@
 							"Solidity_Contract_Security_Dev_Guide",
 							"Solidity_Inner_Contract"
 						]
-					},
-					{
-						"type": "category",
-						"label": "Wasm contract",
-						"items": [
-							"Wasm_Dev_Manual",
-							"Wasm_Contract_Dev_Costs",
-							"Wasm_Contract_Best_Practice",
-							"Wasm_Contract_API"
-						]
 					}
 				]
 			},
@@ -103,6 +92,10 @@
 		"Wallet": [
 			"Ledger-hardware-wallet",
 			"MetaMask"
+		],
+		"Versions and compatibility": [
+			"Version_History",
+			"Compatibility_1_6_0"
 		],
 		"contributing": [
 			"contributing"

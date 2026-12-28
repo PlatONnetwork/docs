@@ -54,7 +54,7 @@ module.exports = {
       }
     ]
   ],
-  plugins: [],
+  plugins: [require.resolve('./legacy-redirects')],
   themeConfig: {
     // hideableSidebar: true,
     colorMode: {

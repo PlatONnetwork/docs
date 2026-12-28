@@ -24,7 +24,6 @@ PlatON was initiated and promoted by the LatticeX Foundation. Based on the basic
 - [Economic Model](/docs/en/Economic_Model) - Here you can learn about PlatON economic model design principles and specific economic model solutions.
 - [Governance Mechanism](/docs/en/PlatON_Governance_Solution) - Here you can learn how to launch a proposal on PlatON, and the voting mechanism of the proposal.
 - [Consensus Mechanism](/docs/en/PlatON_Solution)-Detailed introduction to PlatON consensus mechanism
-- [WebAssembly](/docs/en/Wasm_Operation_Principle) - Introduces why PlatON introduced the WASM virtual machine, its mechanism, advantages and how to use it.
 
 ## Join us
 
@@ -44,10 +43,10 @@ If you want to join the PlatON network as a node, the following documents can gi
 - [Development Guide](/docs/en/PlatON_Overview_DevGuide)
   - [Dev Network](/docs/en/Become_PlatON_Dev_Verification)
   - [Private Network](/docs/en/Build_Private_Chain)
-  - [Solidity Contract](/docs/en/Solidity_Dev_Manual)
-  - [WASM Contract](/docs/en/Wasm_Operation_Principle)
+  - [Solidity Contract](./solidity合约入门手册.md)
   - [API Reference](/docs/en/Python_SDK)
-  - [PRC Token](/docs/en/PRC_Token)
+  - PRC tokens ([PRC-20](./prc-20.md) and [PRC-721](./prc-721.md))
+- [Version history](./Version_History.md) - Check how mainnet upgrades affect contracts and applications.
 - [Grant Program](https://forum.latticex.foundation/t/topic/1092)-When you have a great idea, please let us know and help you make it happen.
   - [Principle](https://forum.latticex.foundation/t/topic/4128)
   - [Technical Grant Application Template](https://forum.latticex.foundation/t/topic/4126)
