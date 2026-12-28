@@ -132,7 +132,6 @@ LOGGING AND DEBUGGING OPTIONS:
   --pprof.blockprofilerate value  Turn on block profiling with the given rate (default: 0)
   --pprof.cpuprofile value        Write CPU profile to the given file
   --trace value                   Write execution trace to the given file
-  --wasmlog value                 output wasm contract log to file
   
 METRICS AND STATS OPTIONS:
   --metrics                          Enable metrics collection and reporting
@@ -160,7 +159,6 @@ DB OPTIONS:
   --db.validators_history             Store the list of validators for each consensus round
   
 VM OPTIONS:
-  --vm.wasm_type value         The actual implementation type of the wasm instance (default: "wagon")
   --vm.timeout_duration value  The VM execution timeout duration (uint: ms) (default: 0)
   
 ALIASED (deprecated) OPTIONS:
@@ -264,12 +262,6 @@ COPYRIGHT:
 
   ```bash
   platon attach http://localhost:6789 -exec 'admin.getSchnorrNIZKProve()'
-  ```
-
-- 查看底层使用的虚机类型（EVM/WASM）
-
-  ```bash
-  platon attach http://localhost:6789 -exec admin.nodeInfo.protocols.platon.config.interpreter
   ```
 
 ### platon

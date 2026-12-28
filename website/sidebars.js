@@ -14,7 +14,6 @@ module.exports = {
         'Economic_Model',
         'PlatON_Solution',
         'PlatON_Governance_Solution',
-        'Wasm_Operation_Principle',
       ],
     },
     {
@@ -61,11 +60,6 @@ module.exports = {
                 'Solidity_Inner_Contract',
               ],
             },
-            {
-              type: 'category',
-              label: 'Wasm contract',
-              items: [ 'Wasm_Dev_Manual', 'Wasm_Contract_Dev_Costs', 'Wasm_Contract_Best_Practice', 'Wasm_Contract_API' ],
-            },
           ],
         },
         {
@@ -103,21 +97,6 @@ module.exports = {
         'qianqian_prc721_tutorial',
         {
           type: 'category',
-          label: 'WASM Tutorials',
-          items: [
-            'WASM_Contract_1',
-            'WASM_Contract_2',
-            'WASM_Contract_3',
-            'WASM_Contract_4',
-            'WASM_Contract_5',
-            'WASM_Contract_6',
-            'WASM_Contract_7',
-            'WASM_Contract_8',
-            'WASM_Contract_9',
-          ],
-        },
-        {
-          type: 'category',
           label: 'WalletConnect',
           items: [ 'walletconnect_tutorial', 'DApp_integration_with_WalletConnect_for_ATON' ],
         },
@@ -131,6 +110,11 @@ module.exports = {
       label: 'Wallet',
       items: [ 'Ledger-hardware-wallet', 'MetaMask' ],
 
+    },
+    {
+      type: 'category',
+      label: 'Versions and compatibility',
+      items: [ 'Version_History', 'Compatibility_1_6_0' ],
     },
     'contributing',
   ],

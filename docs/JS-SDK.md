@@ -1588,7 +1588,7 @@ Parameter:
   - `gasPrice` - `String`: The gas price in von to use for transactions.
   - `gas` - `Number`: The maximum gas provided for a transaction (gas limit).
   - `data` - `String`: The byte code of the contract. Used when the contract gets deployed.
-  - `vmType` - `Number`: The contract type. 0 means solidity contract, 1 means WASM contract. The default is the solidity contract. (New field)
+  - `vmType` - `Number` (optional). For EVM contracts, omit this field or use the default value `0`.
   - `net_type ` - `String`: The network type. `lat` represents the primary network, `lax` represents the test network. The default is to the test network. (New field)
 
 Returns:
@@ -1720,7 +1720,7 @@ Parameter:
 `options` - Object: The options used for deployment.
 
 - `data` - `String`: The byte code of the contract.
-- `arguments` - `Array`: (optional): The arguments which get passed to the constructor on deployment. If you deploy a WASM contract, you can refer to [WASM contract parameter passing reference](https://github.com/PlatONnetwork/client-sdk-js/blob/feature/wasm/test/1_platon_wasm.js)。
+- `arguments` - `Array` (optional). Arguments passed to the constructor during deployment.
 
 Returns:
 
@@ -1793,9 +1793,7 @@ myContract.deploy({
 
 #### methods
 
-Creates a transaction object for that method, which then can be called, send, estimated.
-
-If it is a WASM contract, you can refer to [WASM contract parameter passing reference](https://github.com/PlatONnetwork/client-sdk-js/blob/feature/wasm/test/1_platon_wasm.js)。
+Creates a transaction object for a contract method. Use it to call the method, send a transaction, or estimate gas.
 
 Method:
 

@@ -1618,7 +1618,7 @@ new web3.platon.Contract(jsonInterface[, address][, options])
 
   - data - String: 合约的字节码，部署合约时需要
 
-  - vmType - Number: 合约类型。0 表示 solidity 合约，1 表示 wasm 合约。不传默认是 solidity 合约。(新增字段)
+  - `vmType` - `Number`（可选）。EVM 合约使用默认值 `0`，可省略此字段。
 
   - net_type - String: 网络类型。`lat`表示主网，不传默认是主网。(新增字段)
 
@@ -1753,7 +1753,7 @@ myContract.deploy(options)
 `options` - Object: 用于部署的配置选项，包含以下字段：
 
 - data - String: 合约的字节码
-- arguments - Array : 可选，在部署时将传入合约的构造函数。如果部署 wasm 合约，可以参考[wasm 合约参数传递参考](https://github.com/PlatONnetwork/client-sdk-js/blob/feature/wasm/test/1_platon_wasm.js)。
+- `arguments` - `Array`（可选）。部署合约时传给构造函数的参数。
 
 返回值：
 
@@ -1826,7 +1826,7 @@ myContract.deploy({
 
 #### methods - 为合约方法创建交易
 
-为指定的合约方法创建一个交易对象，以便使用该交易对象进行调用、发送或估算 gas。如果是 wasm 合约，可以参考[wasm 合约参数传递参考](https://github.com/PlatONnetwork/client-sdk-js/blob/feature/wasm/test/1_platon_wasm.js)。
+为指定的合约方法创建交易对象，用于调用方法、发送交易或估算 Gas。
 
 调用：
 
