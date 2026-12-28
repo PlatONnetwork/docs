@@ -4,7 +4,7 @@ let reg = /^\/docs\/(en|zh-CN)\//
 if (path.indexOf('/docs/') == -1) {
   window.location.href = '/docs/en/';
 } else if (!reg.test(path)) {
-  window.location.href = '/docs/en/' + path.slice(6);
+  window.location.replace('/docs/en/' + path.slice(6) + window.location.search + window.location.hash);
 }
 
 //数学公式  mathJax
